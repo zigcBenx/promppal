@@ -16,5 +16,8 @@
         "js": ["content.js"],
         "css": ["style.css"]
       }
-    ]
+    ],
+    "browser_specific_settings": {
+        "id": "ziga@benxlabs.com"
+      }
   }
