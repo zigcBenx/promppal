@@ -42,13 +42,14 @@
   
   .ai-result:hover, .ai-result.active {
     background-color: #eaeaea;
-    border-color: #ccc;
+    border-color: #b4b4b4;
   }
   
   .ai-result .title {
     font-weight: 600;
     font-size: 15px;
     margin-bottom: 4px;
+    color:#777;
   }
   
   .ai-result .category {
@@ -62,3 +63,8 @@
     color: #444;
   }
   
+
+  input {
+    color: black;  /* Ensure text color is visible */
+    background-color: white; /* Ensure background is visible */
+  }
