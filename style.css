@@ -1,0 +1,64 @@
+.ai-overlay {
+    position: fixed;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 480px;
+    max-height: 70vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+    z-index: 99999;
+    padding: 16px;
+    display: none;
+    font-family: "Segoe UI", sans-serif;
+  }
+  
+  .ai-search {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 12px;
+    outline: none;
+  }
+  
+  .ai-results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .ai-result {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    background: #f9f9f9;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .ai-result:hover, .ai-result.active {
+    background-color: #eaeaea;
+    border-color: #ccc;
+  }
+  
+  .ai-result .title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  
+  .ai-result .category {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 6px;
+  }
+  
+  .ai-result .body {
+    font-size: 14px;
+    color: #444;
+  }
+  

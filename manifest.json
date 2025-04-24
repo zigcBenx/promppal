@@ -1,0 +1,13 @@
+{
+    "manifest_version": 3,
+    "name": "AI Prompt Helper Overlay",
+    "version": "1.0",
+    "description": "Overlay with useful AI prompt helpers",
+    "content_scripts": [
+      {
+        "matches": ["<all_urls>"],
+        "js": ["content.js"],
+        "css": ["style.css"]
+      }
+    ]
+  }
