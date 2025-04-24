@@ -22,7 +22,7 @@ const categories = {
     "Web Development & Architecture": [
       {
         title: "Systematic Debugging Framework",
-        prompt: "I'm encountering this issue in my web application: {describe bug with environment details, expected behavior, actual behavior, and any error messages}. Please help me troubleshoot using a systematic approach. First, analyze the potential root causes categorized by frontend, backend, database, and network layers. Then, provide a step-by-step debugging methodology including: 1) Specific console commands or code snippets to diagnose the issue, 2) Logging strategies to isolate the problem, 3) Common pitfalls related to this type of bug, and 4) A verification process to confirm the fix. Additionally, suggest preventative measures I could implement to avoid similar issues in the future."
+        prompt: "I'm encountering this\n issue in my web application: {describe bug with environment details, expected behavior, actual behavior, and any error messages}. Please help me troubleshoot using a systematic approach. First, analyze the potential root causes categorized by frontend, backend, database, and network layers. Then, provide a step-by-step debugging methodology including: 1) Specific console commands or code snippets to diagnose the issue, 2) Logging strategies to isolate the problem, 3) Common pitfalls related to this type of bug, and 4) A verification process to confirm the fix. Additionally, suggest preventative measures I could implement to avoid similar issues in the future."
       },
       {
         title: "Responsive Component Architecture",
@@ -108,8 +108,11 @@ const categories = {
       renderResults();
       e.preventDefault();
     } else if (e.key === 'Enter') {
-        console.log('Selected prompt:', filtered[activeIndex]);
-      insertPrompt(filtered[activeIndex].prompt);
+        let inputs = document.getElementsByClassName('ai-search');
+        for (let input of inputs) {
+            input.value = '';
+        }
+        insertPrompt(filtered[activeIndex].prompt);
     }
   });
   
