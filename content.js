@@ -1,42 +1,66 @@
 const categories = {
-    "Social Media Content Strategy": [
+    "Development": [
+      {
+        title: "Standard Code Generation",
+        prompt: "I need to implement [specific functionality] in [programming language].<br>Key requirements:<br>1. [Requirement 1]<br>2. [Requirement 2]<br>3. [Requirement 3]<br>Please consider:<br>- Error handling<br>- Edge cases<br>- Performance optimization<br>- Best practices for [language/framework]<br>Please do not unnecessarily remove any comments or code.<br>Generate the code with clear comments explaining the logic."
+      },
+      {
+        title: "Explain Code Section",
+        prompt: "Can you explain the following part of the code in detail:<br>[paste code section]<br>Specifically:<br>1. What is the purpose of this section?<br>2. How does it work step-by-step?<br>3. Are there any potential issues or limitations with this approach?"
+      },
+      {
+        title: "Code Review & Improvement",
+        prompt: "Please review the following code:<br>[paste your code]<br>Consider:<br>1. Code quality and adherence to best practices<br>2. Potential bugs or edge cases<br>3. Performance optimizations<br>4. Readability and maintainability<br>5. Any security concerns<br>Suggest improvements and explain your reasoning for each suggestion."
+      },
+      {
+        title: "Algorithm Implementation",
+        prompt: "Implement a [name of algorithm] in [programming language].<br>Please include:<br>1. The main function with clear parameter and return types<br>2. Helper functions if necessary<br>3. Time and space complexity analysis<br>4. Example usage."
+      },
+      {
+        title: "Class/Module Creation",
+        prompt: "Create a [class/module] for [specific functionality] in [programming language].<br>Include:<br>1. Constructor/initialization<br>2. Main methods with clear docstrings<br>3. Any necessary private helper methods<br>4. Proper encapsulation and adherence to OOP principles."
+      },
+      {
+        title: "Optimize Existing Code",
+        prompt: "Here's a piece of code that needs optimization:<br>[paste code]<br>Please suggest optimizations to improve its performance. For each suggestion, explain the expected improvement and any trade-offs."
+      },
+      {
+        title: "Generate Unit Tests",
+        prompt: "Generate unit tests for the following function:<br>[paste function]<br>Include tests for:<br>1. Normal expected inputs<br>2. Edge cases<br>3. Invalid inputs<br>Use [preferred testing framework] syntax."
+      }
+    ],
+  
+    "Social Media Posting": [
       {
         title: "LinkedIn Thought Leadership Post",
-        prompt: "Create a professional LinkedIn post that shares valuable insights from my experience building {project or idea}. The post should follow a narrative structure with a compelling hook, 2-3 key lessons learned, practical takeaways for my network, and a thoughtful question to encourage engagement. Target length: 250-300 words with appropriate paragraph breaks. Tone should be authentic, authoritative but humble, and focused on providing value rather than self-promotion. Include 3-5 relevant hashtags."
+        prompt: "Create a professional LinkedIn post sharing valuable insights from my experience building {project or idea}. Use a narrative structure with a compelling hook, 2–3 key lessons learned, practical takeaways, and a call-to-action question. Target length: 250–300 words with paragraph breaks. Tone: authentic, authoritative yet humble, value-focused. Include 3–5 relevant hashtags."
       },
       {
         title: "Twitter/X Thread Synthesizer",
-        prompt: "Develop a comprehensive Twitter/X thread (8-10 tweets) that distills the core concepts from this article: {URL or summary}. The opening tweet should present a compelling hook or surprising statistic to drive engagement. Each subsequent tweet should build on the previous one while maintaining standalone value. Include one counterintuitive insight, cite 1-2 credible sources, and end with a thought-provoking question or call to action. Format for readability with appropriate numbering and connectors between tweets. If applicable, suggest 1-2 places where relevant data visualizations could enhance the thread."
-      }
-    ],
-    "Python Development & Data Science": [
-      {
-        title: "Production-Ready Script Generator",
-        prompt: "Develop a professional Python script that accomplishes {task} following industry best practices. The code should include: 1) Comprehensive docstrings in NumPy or Google format, 2) Proper error handling with specific exception types, 3) Type hints for function parameters and return values, 4) Logging implementation, 5) Command-line interface using argparse or click, 6) Unit tests for core functionality, and 7) Modular design with clearly separated concerns. The script should be compatible with Python 3.8+ and follow PEP 8 style guidelines. Include comments explaining any complex algorithms or design decisions, and provide example usage scenarios."
+        prompt: "Develop an 8–10 tweet Twitter/X thread distilling core concepts from this article: {URL or summary}. Opening tweet: surprising stat or hook. Each tweet: builds on the previous yet stands alone. Include one counterintuitive insight, cite 1–2 sources, and end with a thought-provoking question or CTA. Number tweets and suggest 1–2 spots for data visuals."
       },
       {
-        title: "Code Optimization & Refactoring Analysis",
-        prompt: "Analyze and refactor the following Python function to significantly improve both performance and readability: {code}. Provide a detailed breakdown of the issues in the original code including: 1) Performance bottlenecks with Big O analysis, 2) Readability concerns, 3) Potential bugs or edge cases. Then deliver a refactored version with: 1) Optimized algorithm(s), 2) Proper variable naming, 3) Effective use of Python's built-in functions and libraries, 4) Type hints, and 5) Comprehensive docstrings. Include before/after performance comparisons with example inputs of varying sizes, and explain the reasoning behind each significant change."
-      }
-    ],
-    "Web Development & Architecture": [
-      {
-        title: "Systematic Debugging Framework",
-        prompt: "I'm encountering this\n issue in my web application: {describe bug with environment details, expected behavior, actual behavior, and any error messages}. Please help me troubleshoot using a systematic approach. First, analyze the potential root causes categorized by frontend, backend, database, and network layers. Then, provide a step-by-step debugging methodology including: 1) Specific console commands or code snippets to diagnose the issue, 2) Logging strategies to isolate the problem, 3) Common pitfalls related to this type of bug, and 4) A verification process to confirm the fix. Additionally, suggest preventative measures I could implement to avoid similar issues in the future."
+        title: "Reddit Post for r/YourSubreddit",
+        prompt: "Craft a well-structured Reddit post for r/{subreddit}. Include:<br>1. A catchy title<br>2. Brief background or context of the topic<br>3. 3–4 bullet points highlighting main findings or questions<br>4. A direct question to spark discussion<br>Tone: friendly, inquisitive, and community-oriented."
       },
       {
-        title: "Responsive Component Architecture",
-        prompt: "Design a modern, responsive, and accessible layout for a {portfolio/blog/shop} website that follows current industry best practices. The design should include: 1) Semantic HTML5 structure with proper ARIA attributes, 2) CSS organization using either BEM methodology or a CSS-in-JS approach, 3) Responsive breakpoints for mobile, tablet, and desktop with appropriate media queries, 4) Performance optimizations for Core Web Vitals, 5) Dark/light mode toggle functionality, and 6) Smooth loading transitions. Provide the complete code implementation with comments explaining your architectural decisions, accessibility considerations, and any third-party libraries you would recommend integrating. The solution should achieve a perfect Lighthouse score for accessibility and best practices."
+        title: "Reddit Comment Reply",
+        prompt: "Write a thoughtful reply to this Reddit comment: \"{comment text}\". Acknowledge the commenter’s point, add 1–2 new perspectives or resources, and end with an open-ended question to keep the thread alive. Tone: respectful, engaging, and concise."
       }
     ],
-    "Interpersonal Communication": [
+  
+    "Prettify Text": [
       {
-        title: "Intellectual Conversation Starter",
-        prompt: "Craft a sophisticated, intellectually engaging conversation opener that references {science topic} in a witty yet thoughtful way. The opener should demonstrate genuine knowledge of the subject matter, contain a subtle element of humor that showcases intelligence rather than forced cleverness, and naturally invite a response from someone with either familiarity or curiosity about the topic. Include a follow-up question that could deepen the conversation regardless of the recipient's expertise level. The tone should be warm, authentic, and designed to establish an intellectual connection rather than appearing rehearsed or overly forward."
+        title: "Grammar & Style Polisher",
+        prompt: "Improve the clarity, grammar, and style of the following text:<br>\"{your text here}\"<br>Keep the original meaning, use active voice, and break into short paragraphs. Highlight any idioms or jargon you simplify."
       },
       {
-        title: "Personal Brand Narrative",
-        prompt: "Develop a compelling, authentic personal biography for a dating profile that effectively communicates the essence of someone passionate about {interests - provide 2-3 specific interests}. The narrative should be 150-200 words with a balanced structure that includes: 1) A memorable opening line that captures attention, 2) A brief professional snapshot without resume-style listing, 3) Genuine insights into values and character through specific examples, 4) Thoughtful mentions of the listed interests with one unexpected connection between them, 5) A subtle hint at relationship expectations, and 6) A conversation-starting closing line. The tone should convey confidence without arrogance, intelligence without pretension, and uniqueness without eccentricity. Incorporate natural humor that reflects authentic personality rather than generic jokes."
+        title: "Professional Email Refiner",
+        prompt: "Refine this draft email to sound polished and professional:<br>Subject: {subject}<br>Body: \"{email body}\"<br>Ensure a friendly yet formal tone, correct grammar, and a clear call to action."
+      },
+      {
+        title: "Bullet-List Summarizer",
+        prompt: "Convert this paragraph into a concise bullet-list summary:<br>\"{long paragraph here}\"<br>Focus on 3–5 key points. Each bullet should be a single clear sentence."
       }
     ]
   };
@@ -102,19 +126,34 @@ const categories = {
     if (e.key === 'ArrowDown') {
       activeIndex = (activeIndex + 1) % filtered.length;
       renderResults();
+      scrollActiveItemIntoView();
       e.preventDefault();
     } else if (e.key === 'ArrowUp') {
       activeIndex = (activeIndex - 1 + filtered.length) % filtered.length;
       renderResults();
+      scrollActiveItemIntoView();
       e.preventDefault();
     } else if (e.key === 'Enter') {
-        let inputs = document.getElementsByClassName('ai-search');
-        for (let input of inputs) {
-            input.value = '';
-        }
-        insertPrompt(filtered[activeIndex].prompt);
+      let inputs = document.getElementsByClassName('ai-search');
+      for (let input of inputs) {
+        input.value = '';
+      }
+      insertPrompt(filtered[activeIndex].prompt);
     }
   });
+  
+  function scrollActiveItemIntoView() {
+    const activeItem = document.getElementsByClassName('ai-result active');
+    if (activeItem) {
+        console.log(activeItem);
+        for (item of activeItem) {
+            item.scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest'
+              });
+        }
+    }
+  }
   
   const insertPrompt = (text) => {  
     const promptInput = document.querySelector('[contenteditable="true"]');

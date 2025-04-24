@@ -1,11 +1,18 @@
 {
     "manifest_version": 3,
-    "name": "AI Prompt Helper Overlay",
+    "name": "PrompPal",
     "version": "1.0",
-    "description": "Overlay with useful AI prompt helpers",
+    "description": "Quick access to your favorite prompt templates.",
+    "icons": {
+        "16": "icons/icon.png"
+    },
     "content_scripts": [
       {
-        "matches": ["<all_urls>"],
+        "matches": [
+            "https://chatgpt.com/*",
+            "https://chat.openai.com/*",
+            "https://claude.ai/*"
+        ],
         "js": ["content.js"],
         "css": ["style.css"]
       }
