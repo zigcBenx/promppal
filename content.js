@@ -1,4 +1,4 @@
-const categories = {
+const defaultCategories = {
     "Development": [
       {
         title: "Standard Code Generation",
@@ -63,27 +63,51 @@ const categories = {
         prompt: "Convert this paragraph into a concise bullet-list summary:<br>\"{long paragraph here}\"<br>Focus on 3–5 key points. Each bullet should be a single clear sentence."
       }
     ]
-  };
-  
-  
-  const createElement = (tag, className, text) => {
-    const el = document.createElement(tag);
-    if (className) el.className = className;
-    if (text) el.textContent = text;
-    return el;
-  };
-  
-  const overlay = createElement('div', 'ai-overlay');
-  const searchBox = createElement('input', 'ai-search');
-  searchBox.placeholder = 'Search prompts...';
-  
-  const resultsContainer = createElement('div', 'ai-results');
-  
-  overlay.appendChild(searchBox);
-  overlay.appendChild(resultsContainer);
-  document.body.appendChild(overlay);
-  
-  let allPrompts = [];
+};
+
+let categories = { ...defaultCategories };
+let allPrompts = [];
+
+const createElement = (tag, className, text) => {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text) el.textContent = text;
+  return el;
+};
+
+const overlay = createElement('div', 'ai-overlay');
+const searchBox = createElement('input', 'ai-search');
+searchBox.placeholder = 'Search prompts...';
+
+const tipText = createElement('div', 'tip-text', 'Pro tip: Move with ↑ and ↓ arrow keys and press enter to apply prompt');
+
+const resultsContainer = createElement('div', 'ai-results');
+
+overlay.appendChild(searchBox);
+overlay.appendChild(tipText);
+overlay.appendChild(resultsContainer);
+document.body.appendChild(overlay);
+
+// Load custom prompts from storage
+async function loadCustomPrompts() {
+  const result = await browser.storage.sync.get({ customPrompts: [] });
+  const customPrompts = result.customPrompts;
+
+  // Add custom prompts to categories
+  customPrompts.forEach(prompt => {
+    if (!categories[prompt.category]) {
+      categories[prompt.category] = [];
+    }
+    categories[prompt.category].push(prompt);
+  });
+
+  // Update allPrompts
+  updateAllPrompts();
+  renderResults();
+}
+
+function updateAllPrompts() {
+  allPrompts = [];
   Object.entries(categories).forEach(([category, prompts]) => {
     prompts.forEach(p => {
       allPrompts.push({
@@ -92,98 +116,129 @@ const categories = {
       });
     });
   });
-  
-  let filtered = [...allPrompts];
-  let activeIndex = 0;
-  
-  const renderResults = () => {
-    resultsContainer.innerHTML = '';
-    filtered.forEach((p, index) => {
-      const item = createElement('div', 'ai-result' + (index === activeIndex ? ' active' : ''));
-      const title = createElement('div', 'title', p.title);
-      const cat = createElement('div', 'category', p.category);
-      const preview = createElement('div', 'body', p.prompt.slice(0, 100) + '...');
-      item.appendChild(title);
-      item.appendChild(cat);
-      item.appendChild(preview);
-      resultsContainer.appendChild(item);
+  filtered = [...allPrompts];
+}
+
+// Initial load of custom prompts
+loadCustomPrompts();
+
+let filtered = [...allPrompts];
+let activeIndex = 0;
+
+const renderResults = () => {
+  resultsContainer.innerHTML = '';
+  if (filtered.length === 0) {
+    const noResults = createElement('div', 'no-results', 'No prompts found');
+    const settingsButton = createElement('button', 'ai-settings-button', 'Create Custom Prompt');
+    settingsButton.addEventListener('click', () => {
+      browser.runtime.sendMessage({ action: 'openSettings' });
+      overlay.style.display = 'none';
     });
-  };
-  
-  const updateSearch = (q) => {
-    const query = q.toLowerCase();
-    filtered = allPrompts.filter(p =>
-      p.title.toLowerCase().includes(query) ||
-      p.category.toLowerCase().includes(query) ||
-      p.prompt.toLowerCase().includes(query)
-    );
-    activeIndex = 0;
-    renderResults();
-  };
-  
-  searchBox.addEventListener('input', e => updateSearch(e.target.value));
-  searchBox.addEventListener('keydown', e => {
-    if (e.key === 'ArrowDown') {
-      activeIndex = (activeIndex + 1) % filtered.length;
+    resultsContainer.appendChild(noResults);
+    resultsContainer.appendChild(settingsButton);
+    return;
+  }
+
+  filtered.forEach((p, index) => {
+    const item = createElement('div', 'ai-result' + (index === activeIndex ? ' active' : ''));
+    const title = createElement('div', 'title', p.title);
+    const cat = createElement('div', 'category', p.category);
+    const preview = createElement('div', 'body', p.prompt.slice(0, 100) + '...');
+    item.appendChild(title);
+    item.appendChild(cat);
+    item.appendChild(preview);
+    
+    // Add click handler
+    item.addEventListener('click', () => {
+      activeIndex = index;
       renderResults();
-      scrollActiveItemIntoView();
-      e.preventDefault();
-    } else if (e.key === 'ArrowUp') {
-      activeIndex = (activeIndex - 1 + filtered.length) % filtered.length;
-      renderResults();
-      scrollActiveItemIntoView();
-      e.preventDefault();
-    } else if (e.key === 'Enter') {
-      let inputs = document.getElementsByClassName('ai-search');
-      for (let input of inputs) {
-        input.value = '';
-      }
-      insertPrompt(filtered[activeIndex].prompt);
-    }
+      insertPrompt(p.prompt);
+    });
+    
+    resultsContainer.appendChild(item);
   });
-  
-  function scrollActiveItemIntoView() {
-    const activeItem = document.getElementsByClassName('ai-result active');
-    if (activeItem) {
-        console.log(activeItem);
-        for (item of activeItem) {
-            item.scrollIntoView({
-                behavior: 'smooth',
-                block: 'nearest'
-              });
-        }
+};
+
+const updateSearch = (q) => {
+  const query = q.toLowerCase();
+  filtered = allPrompts.filter(p =>
+    p.title.toLowerCase().includes(query) ||
+    p.category.toLowerCase().includes(query) ||
+    p.prompt.toLowerCase().includes(query)
+  );
+  activeIndex = 0;
+  renderResults();
+};
+
+searchBox.addEventListener('input', e => updateSearch(e.target.value));
+searchBox.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') {
+    activeIndex = (activeIndex + 1) % filtered.length;
+    renderResults();
+    scrollActiveItemIntoView();
+    e.preventDefault();
+  } else if (e.key === 'ArrowUp') {
+    activeIndex = (activeIndex - 1 + filtered.length) % filtered.length;
+    renderResults();
+    scrollActiveItemIntoView();
+    e.preventDefault();
+  } else if (e.key === 'Enter') {
+    let inputs = document.getElementsByClassName('ai-search');
+    for (let input of inputs) {
+      input.value = '';
+    }
+    insertPrompt(filtered[activeIndex].prompt);
+  }
+});
+
+function scrollActiveItemIntoView() {
+  const activeItem = document.getElementsByClassName('ai-result active');
+  if (activeItem) {
+    console.log(activeItem);
+    for (item of activeItem) {
+      item.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest'
+      });
     }
   }
-  
-  const insertPrompt = (text) => {  
-    const promptInput = document.querySelector('[contenteditable="true"]');
+}
 
-    if (promptInput) {
-      promptInput.children[0].innerHTML = text;
-      promptInput.focus();
+const insertPrompt = (text) => {  
+  const promptInput = document.querySelector('[contenteditable="true"]');
+
+  if (promptInput) {
+    promptInput.children[0].innerHTML = text;
+    promptInput.focus();
+  
+    const range = document.createRange();
+    const selection = window.getSelection();
     
-      const range = document.createRange();
-      const selection = window.getSelection();
-      
-      range.selectNodeContents(promptInput.children[0]);
-      range.collapse(false);
-      selection.removeAllRanges();
-      selection.addRange(range);
+    range.selectNodeContents(promptInput.children[0]);
+    range.collapse(false);
+    selection.removeAllRanges();
+    selection.addRange(range);
 
-      promptInput.dispatchEvent(new Event('input', { bubbles: true }));
-    }
-  
+    promptInput.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  overlay.style.display = 'none';
+};
+
+// Listen for storage changes
+browser.storage.onChanged.addListener((changes) => {
+  if (changes.customPrompts) {
+    loadCustomPrompts();
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'p') {
+    overlay.style.display = 'block';
+    searchBox.focus();
+    updateSearch('');
+    e.preventDefault();
+  } else if (e.key === 'Escape') {
     overlay.style.display = 'none';
-  };
-  
-  document.addEventListener('keydown', e => {
-    if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'p') {
-      overlay.style.display = 'block';
-      searchBox.focus();
-      updateSearch('');
-      e.preventDefault();
-    } else if (e.key === 'Escape') {
-      overlay.style.display = 'none';
-    }
-  });
-  
+  }
+});

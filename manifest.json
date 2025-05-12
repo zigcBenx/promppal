@@ -6,6 +6,19 @@
     "icons": {
         "16": "icons/icon.png"
     },
+    "permissions": [
+        "storage"
+    ],
+    "action": {
+        "default_icon": "icons/icon.png"
+    },
+    "background": {
+        "scripts": ["background.js"]
+    },
+    "options_ui": {
+        "page": "options.html",
+        "open_in_tab": true
+    },
     "content_scripts": [
       {
         "matches": [
@@ -18,6 +31,9 @@
       }
     ],
     "browser_specific_settings": {
-        "id": "ziga@benxlabs.com"
-      }
-  }
+        "gecko": {
+            "id": "ziga@benxlabs.com",
+            "strict_min_version": "58.0"
+        }
+    }
+}
